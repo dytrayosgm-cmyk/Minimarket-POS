@@ -1,0 +1,13 @@
+# Compiled class file
+*.class
+
+# NetBeans specific
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Log file
+*.log
