@@ -1,29 +1,64 @@
-# 🛒 MiniMarket POS (Point of Sale) System
+# Minimarket POS
 
-Aplikasi kasir desktop interaktif yang dibangun menggunakan **Java GUI (Swing)** dan **MySQL**. Aplikasi ini dirancang untuk mendigitalisasi proses transaksi kasir dan manajemen stok barang secara efisien pada skala minimarket atau toko Alat Tulis Kantor (ATK).
+Aplikasi kasir desktop berbasis **Java Swing** dan **MySQL** untuk transaksi penjualan serta manajemen stok minimarket atau toko ATK.
 
-## ✨ Fitur Utama
+## Fitur utama
 
-### 🛍️ Tab Transaksi (Kasir)
-- **Sistem Keranjang Belanja:** Memasukkan barang ke keranjang dengan kalkulasi subtotal dan *grand total* otomatis.
-- **Validasi Stok Cerdas:** Mencegah kasir menginput jumlah barang yang melebihi ketersediaan stok fisik di database.
-- **Pencarian Barang:** Fitur cari barang berdasarkan ID atau Nama (bisa diintegrasikan dengan *Barcode Scanner*).
-- **Cetak Struk Digital:** Menghasilkan struk transaksi berformat HTML yang otomatis memicu dialog *Print* pada *browser* bawaan (mendukung format *Thermal Printer*).
+### Transaksi kasir
 
-### 📦 Tab Stok Barang (Manajemen Inventory)
-- **CRUD (Create, Read, Update, Delete):** Mengelola data barang dengan logika *Upsert* (Update jika ID sudah ada, Insert jika ID baru).
-- **Live-Search:** Mencari barang secara *real-time* di tabel menggunakan *Regex filter*.
-- **Cek Ketersediaan ID:** Memeriksa apakah ID barang tersedia atau sudah terdaftar sebelum melakukan penyimpanan.
-- **Ekspor Laporan:** Mengekspor data tabel stok ke dalam format file **CSV** (UTF-8 + BOM) yang rapi saat dibuka di Microsoft Excel.
+- Keranjang belanja dengan kalkulasi subtotal dan grand total otomatis.
+- Validasi stok agar jumlah transaksi tidak melebihi stok fisik.
+- Pencarian barang berdasarkan ID atau nama, dapat digunakan bersama barcode scanner.
+- Struk transaksi HTML yang dapat dicetak, termasuk untuk thermal printer.
 
-## 💻 Teknologi yang Digunakan
-- **Bahasa Pemrograman:** Java (JDK 8+)
-- **GUI Framework:** Java Swing (menggunakan tema modern *Nimbus Look and Feel*)
-- **Database:** MySQL
-- **Library Tambahan:** `mysql-connector-j-8.x.x.jar` (JDBC)
+### Manajemen stok
 
-## 🚀 Persiapan & Cara Instalasi
+- CRUD data barang dengan logika *upsert*.
+- *Live search* pada tabel stok menggunakan regex filter.
+- Pengecekan ketersediaan ID barang sebelum penyimpanan.
+- Export laporan stok ke CSV UTF-8 dengan BOM agar rapi dibuka di Microsoft Excel.
 
-1. **Clone Repository:**
+## Teknologi
+
+- Java (JDK 8+), Java Swing, Nimbus Look and Feel
+- MySQL/MariaDB
+- MySQL Connector/J melalui JDBC
+- NetBeans/Ant (`build.xml`)
+
+## Menjalankan secara lokal
+
+### Prasyarat
+
+- JDK 8 atau lebih baru
+- MySQL atau MariaDB
+- MySQL Connector/J
+- NetBeans (disarankan, karena proyek memakai struktur dan form NetBeans)
+
+### Langkah
+
+1. Clone repository:
+
    ```bash
-   git clone [https://github.com/username-kamu/nama-repo-kamu.git](https://github.com/username-kamu/nama-repo-kamu.git)
+   git clone https://github.com/dytrayosgm-cmyk/Minimarket-POS.git
+   cd Minimarket-POS
+   ```
+
+2. Buat database lokal, lalu import `db_kasir.sql` ke database tersebut.
+3. Sesuaikan URL database, username, dan password lokal pada `src/koneksi/koneksi.java`.
+4. Tambahkan file JAR MySQL Connector/J ke libraries/classpath proyek.
+5. Buka proyek di NetBeans dan jalankan main class `kasir.sistem_kasir`.
+
+> Konfigurasi database saat ini masih ditulis langsung di kode untuk kebutuhan lokal. Jangan gunakan kredensial produksi pada file tersebut.
+
+## Struktur proyek
+
+```text
+src/
+├── kasir/
+│   ├── sistem_kasir.java   # Antarmuka dan logika kasir/stok
+│   └── sistem_kasir.form   # Form NetBeans
+└── koneksi/
+    └── koneksi.java        # Koneksi JDBC ke MySQL
+db_kasir.sql                # Skema tabel barang dan transaksi
+build.xml                   # Konfigurasi build Ant/NetBeans
+```
